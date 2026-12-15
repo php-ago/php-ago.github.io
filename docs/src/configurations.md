@@ -39,7 +39,7 @@ use Serhii\Ago\Lang;
 Lang::set(Lang::RU);
 ```
 
-```php [TimeAgo::configure]
+```php [TimeAgo::reconfigure]
 use Serhii\Ago\TimeAgo;
 use Serhii\Ago\Config;
 use Serhii\Ago\Lang;
