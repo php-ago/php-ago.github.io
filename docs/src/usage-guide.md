@@ -30,6 +30,26 @@ $out = TimeAgo::trans('midnight 1 January next year');
 echo $out; // outputs time left to New Year
 ```
 
+## Long-Running Workers
+
+`TimeAgo` uses a process-wide static singleton for its configuration. In long-running workers (FrankenPHP, RoadRunner, Swoole, Laravel Octane), calling `TimeAgo::configure()` or `Lang::set()` in one request persists into subsequent requests.
+
+For request-isolated configuration, use the immutable `Ago` class instead:
+
+```php
+use Serhii\Ago\Ago;
+use Serhii\Ago\Config;
+use Serhii\Ago\Lang;
+use Serhii\Ago\Option;
+
+$ago = new Ago(new Config(lang: Lang::RU));
+echo $ago->trans('-33 minutes', Option::NO_SUFFIX);
+```
+
+:::warning Static Configuration Leaks Between Requests
+If you keep using static `TimeAgo` in a long-running worker, call `TimeAgo::reconfigure()` explicitly at request boundaries (including error paths) to reset the configuration.
+:::
+
 ## Passing Other Inputs
 Other than an integer timestamp, you can also pass other formats that you can read in the next section ["Supported Formats"](/usage-guide.html#passing-other-inputs).
 
