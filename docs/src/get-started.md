@@ -12,7 +12,7 @@ For more details about this library you can find on the ["What is Ago?"](/what-i
 :::
 
 ## Quick Start
-To use Ago, first, you need to install it via [Composer](https://getcomposer.org/) package manager and have minimum PHP version `8.1`.
+To use Ago, first, you need to install it via [Composer](https://getcomposer.org/) package manager and have minimum PHP version `8.3`.
 
 ```bash
 composer require serhii/ago:^5.0
@@ -21,8 +21,6 @@ composer require serhii/ago:^5.0
 ## Supported PHP Versions
 The list of all supported PHP versions:
 
-- [8.1 (enums, readonly properties)](https://www.php.net/releases/8.1/en.php)
-- [8.2 (readonly classes, intersection types)](https://www.php.net/releases/8.2/en.php)
 - [8.3 (typed class const, override)](https://www.php.net/releases/8.3/en.php)
 - [8.4 (property hooks, asymmetric visibility)](https://www.php.net/releases/8.4/en.php)
 - [8.5 (URI extension, pipe operator, clone with)](https://www.php.net/releases/8.5/en.php)

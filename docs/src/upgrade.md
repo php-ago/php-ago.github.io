@@ -33,7 +33,25 @@ Run the update command to update the Ago library to the version `^5.0`
 composer update serhii/ago:^5.0
 ```
 
-## Step 3: Check Language Codes <Badge type="warning" text="possible" />
+## Step 3: Upgrade PHP to 8.3 or Higher
+Version `5.x` drops support for PHP `8.1` and `8.2`. The minimum supported PHP version is now `8.3`. Check your current PHP version:
+
+```bash
+php -v
+```
+
+If you are on an older version, upgrade PHP and update the `php` constraint in your `composer.json`:
+
+```json
+{
+    "require": {
+        "php": "^8.3",
+        "serhii/ago": "^5.0"
+    }
+}
+```
+
+## Step 4: Check Language Codes <Badge type="warning" text="possible" />
 In `4.x`, passing an unsupported language code to the `Config` class only triggered a deprecation notice, so the app kept working. In `5.x`, it throws an `InvalidArgumentException` instead:
 
 ```php
@@ -51,7 +69,7 @@ use Serhii\Ago\Lang;
 $config = new Config(lang: Lang::EN);
 ```
 
-## Step 4: Remove `Option::RESET_CONF` <Badge type="warning" text="possible" />
+## Step 5: Remove `Option::RESET_CONF` <Badge type="warning" text="possible" />
 `Option::RESET_CONF` was removed in `5.x`. If you used it to reset the configuration before getting the output, use `TimeAgo::reconfigure()` or the immutable `Ago` class instead.
 
 ::: code-group
