@@ -6,7 +6,7 @@ description: Learn how to upgrade Ago library from 4.x to 5.x
 
 # Upgrade Guide from Version 4.x to 5.x
 
-**Version 5** introduces a breaking change, but the upgrade process stays simple. Below are all the steps needed to move from version `4.x` to `5.x`.
+**Version 5** introduces a few breaking changes, but the upgrade process stays simple. Below are all the steps needed to move from version `4.x` to `5.x`.
 
 The process should take approximately 5 to 10 minutes, depending on the complexity of your application and the extent of your configurations.
 
@@ -50,3 +50,22 @@ use Serhii\Ago\Lang;
 
 $config = new Config(lang: Lang::EN);
 ```
+
+## Step 4: Remove `Option::RESET_CONF` <Badge type="warning" text="possible" />
+`Option::RESET_CONF` was removed in `5.x`. If you used it to reset the configuration before getting the output, use `TimeAgo::reconfigure()` or the immutable `Ago` class instead.
+
+::: code-group
+```php [Before]
+use Serhii\Ago\Option;
+use Serhii\Ago\TimeAgo;
+
+echo TimeAgo::trans('-5 minutes', Option::RESET_CONF);
+```
+
+```php [After]
+use Serhii\Ago\TimeAgo;
+
+TimeAgo::reconfigure();
+echo TimeAgo::trans('-5 minutes');
+```
+:::

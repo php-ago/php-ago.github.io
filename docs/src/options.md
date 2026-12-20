@@ -63,4 +63,3 @@ All options are available in [Serhii\Ago\Option](https://github.com/php-ago/ago/
 | `NO_SUFFIX` | Remove suffix from date and have `5 minutes` instead of `5 minutes ago`. |
 | `JUST_NOW`  | Prints `Just now` when time is within 1 minutes. For example instead of `34 seconds ago` it will print `Just now`. Incompatible with option `ONLINE`. |
 | `UPCOMING`  | Removes the suffix ago when the date is in the future. **This option is enabled by default, there is no need to pass it. It's available for internal use**. |
-| `RESET_CONF`  | Resets your configuration to default values. It's especially useful in testing when you need to reset the configuration to default values. Not supported for `Ago` instances; passing it throws `InvalidOptionsException`. |
