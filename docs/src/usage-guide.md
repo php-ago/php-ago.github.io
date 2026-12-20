@@ -89,3 +89,28 @@ As the first argument, the `trans(date, ...options)` method accepts the followin
 | `int`    | Unix timestamp that can be returned from the `time()` or `strtotime()` functions | `1733493575` |
 | `string` | Any date string supported by the PHP's `DateTime` constructor. Refer to [DateTime](https://www.php.net/manual/en/class.datetime.php) docs to learn about string formats | `2024-12-06 12:00:00` |
 | `DateTime` | An instance of the `DateTime`, `DateTimeImmutable` or any other class that follows PHP's [DateTimeInterface](https://www.php.net/manual/en/class.datetimeinterface.php). It could an instance of external libraries like [Carbon](https://github.com/briannesbitt/Carbon), since it also follows the `DateTimeInterface` | `new DateTime('now')` |
+
+## Rounding
+All time units are rounded down (floored), so the output never overstates elapsed time. For example, 90 seconds is shown as `1 minute ago` and 11 days as `1 week ago`.
+
+Months and years use fixed durations - **30 days** for a month and **365 days** for a year - instead of calendar months or leap years, so the same time span always produces the same result.
+
+| Unit | Range | Notes |
+| ---- | ----- | ----- |
+| Seconds | `< 60 seconds` | |
+| Minutes | `1 - 59 minutes` | |
+| Hours | `1 - 23 hours` | |
+| Days | `1 - 6 days` | |
+| Weeks | `1 - 3 weeks` | 7 - 27 days |
+| Months | `1 - 11 months` | 28 - 364 days (`28 - 29` days -> `1 month`, `360 - 364` days -> `11 months`) |
+| Years | `>= 365 days` | |
+
+```php
+use Serhii\Ago\TimeAgo;
+
+echo TimeAgo::trans('-90 seconds'); // "1 minute ago"
+echo TimeAgo::trans('-11 days');    // "1 week ago"
+echo TimeAgo::trans('-46 days');    // "1 month ago"
+echo TimeAgo::trans('-364 days');   // "11 months ago"
+echo TimeAgo::trans('-365 days');   // "1 year ago"
+```
