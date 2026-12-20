@@ -15,7 +15,7 @@ For more details about this library you can find on the ["What is Ago?"](/what-i
 To use Ago, first, you need to install it via [Composer](https://getcomposer.org/) package manager and have minimum PHP version `8.1`.
 
 ```bash
-composer require serhii/ago:^4.0
+composer require serhii/ago:^5.0
 ```
 
 ## Supported PHP Versions
