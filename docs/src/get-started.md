@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Get Started - 4.x
+title: Get Started - 5.x
 description: Learn how to install Ago library and get started with it
 ---
 

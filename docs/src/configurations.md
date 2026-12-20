@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Configurations - 4.x
+title: Configurations - 5.x
 description: Learn how to configure Ago library in your application
 ---
 

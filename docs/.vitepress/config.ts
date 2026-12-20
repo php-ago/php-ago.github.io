@@ -70,6 +70,25 @@ export default defineVersionedConfig(
                         ],
                     },
                 ],
+                '4.x': [
+                    {
+                        text: 'Guide',
+                        items: [
+                            { text: 'Get Started', link: '/get-started' },
+                            { text: 'Usage Guide', link: '/usage-guide' },
+                            { text: 'Configurations', link: '/configurations' },
+                            { text: 'Options', link: '/options' },
+                        ],
+                    },
+                    {
+                        text: 'Information',
+                        items: [
+                            { text: 'Upgrade Guide', link: '/upgrade' },
+                            { text: 'What is Ago?', link: '/what-is-ago' },
+                            { text: 'Contribute', link: '/contribute' },
+                        ],
+                    },
+                ],
                 '3.x': [
                     {
                         text: 'Guide',

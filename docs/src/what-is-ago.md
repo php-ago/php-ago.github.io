@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: What is Ago - 4.x
+title: What is Ago - 5.x
 description: Learn what Ago library is and how it can help you format dates and times into a human-readable format
 ---
 
