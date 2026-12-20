@@ -13,12 +13,12 @@ You can read our [Usage Guide](/usage-guide) to learn how to use **Ago** in your
 You might be wondering why you should use this library over others. Here are a few reasons why it stands out:
 
 - **No Dependencies**: Unlike other date time libraries, **Ago is a standalone library** that doesn't depend on any other libraries or extensions.
-- **Optimized Performance**: Since **Ago** doesn't has no dependencies, it's lightweight and efficient, ensuring fast and accurate conversions.
+- **Optimized Performance**: Since **Ago** has no dependencies, it's lightweight and efficient, ensuring fast and accurate conversions.
 - **Battle-Tested**: Trusted and used in numerous production applications.
 - **Easy to Use**: Simple and intuitive API that requires minimal setup that focuses just on what you need.
 
 ## Supported Languages
-| Flag | Language           | String | Enum       |
+| Flag | Language           | String | Constant   |
 | ---- | ------------------ | ------ | ---------- |
 | 🇬🇧    | English            | `"en"` | `Lang::EN` |
 | 🇷🇺    | Russian            | `"ru"` | `Lang::RU` |

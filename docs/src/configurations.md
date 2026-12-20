@@ -13,7 +13,7 @@ You can update the library configuration using the `TimeAgo::configure` or `Time
 The `TimeAgo::configure` method lets you update specific settings without altering the rest of the configuration. **It merges the new settings with the existing ones**, ensuring that previously configured values are preserved. This is ideal for incremental updates when you only need to adjust certain parameters.
 
 ### `reconfigure` to Replace
-Use the `TimeAgo::reconfigure` method to **completely replace the current configuration**. This function resets all settings to their default values before applying the new configuration, ensuring a clean slate for your updates.
+Use the `TimeAgo::reconfigure` method to **completely replace the current configuration**. This function resets all settings to their default values before applying the new configuration, ensuring a clean slate for your updates. Calling `TimeAgo::reconfigure()` without arguments resets the configuration to the default values.
 
 ## Available Configurations
 The list of all available configurations that you can change through the `Serhii\Ago\Config` class. This will be extended in the next releases.
@@ -46,7 +46,7 @@ TimeAgo::reconfigure($config);
 :::
 
 :::warning `Lang::set` only Changes Language
-If you use the `Lang::set` method for changing the language, it will not reset the configuration to the default values. If you want to reset the configuration, you should use the `TimeAgo::reconfigure` method with the default configuration.
+If you use the `Lang::set` method for changing the language, it will not reset the configuration to the default values. If you want to reset the configuration, call `TimeAgo::reconfigure()` without arguments.
 :::
 
 :::tip Supported Languages
@@ -62,6 +62,8 @@ Pass an array of overwrites to the configurations. Let's see how we can change t
 use Serhii\Ago\TimeAgo;
 use Serhii\Ago\Config;
 use Serhii\Ago\Lang;
+use Serhii\Ago\LangOverwrite;
+use Serhii\Ago\Option;
 
 $config = new Config(overwrites: [
     new LangOverwrite(
@@ -72,10 +74,10 @@ $config = new Config(overwrites: [
 
 TimeAgo::configure($config);
 
-echo TimeAgo::trans('now'); // output: "Live"
+echo TimeAgo::trans('now', Option::ONLINE); // output: "Live"
 ```
 
-Now, when you call the `TimeAgo::trans` method, you will get `Live` instead of `Online` if you time is less than a certain threshold.
+Now, when you call the `TimeAgo::trans` method with `Option::ONLINE`, you will get `Live` instead of `Online` if the time is less than a certain threshold.
 
 ### What Can Be Overwritten?
 There are many things you can overwrite, everything defined in the [`Serhii\Ago\LangOverwrite`](https://github.com/php-ago/ago/blob/master/src/LangOverwrite.php) class can be changed.
@@ -94,7 +96,7 @@ There are many things you can overwrite, everything defined in the [`Serhii\Ago\
 - `day` - Language form, [`LangForm::class`](https://github.com/php-ago/ago/blob/master/src/LangForm.php)
 - `week` - Language form, [`LangForm::class`](https://github.com/php-ago/ago/blob/master/src/LangForm.php)
 - `month` - Language form, [`LangForm::class`](https://github.com/php-ago/ago/blob/master/src/LangForm.php)
-- `year'` - Language form, [`LangForm::class`](https://github.com/php-ago/ago/blob/master/src/LangForm.php)
+- `year` - Language form, [`LangForm::class`](https://github.com/php-ago/ago/blob/master/src/LangForm.php)
 
 ### Language Form `LangForm::class`
 The `Serhii\Ago\LangForm` class is used for describing plural form of `day`, `hour`, `minute`, `second`, `week`, `month`, `year`. It allows you to have more flexibility in the translations and make them more accurate for rich languages that have several plural forms for numbers.

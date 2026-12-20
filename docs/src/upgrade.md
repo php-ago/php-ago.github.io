@@ -10,8 +10,8 @@ description: Learn how to upgrade Ago library from 4.x to 5.x
 
 The process should take approximately 5 to 10 minutes, depending on the complexity of your application and the extent of your configurations.
 
-:::tip Optional Steps
-Some steps are marked with <Badge type="warning" text="optional" />, as they may not apply to you if you're not using the specific configurations or features mentioned.
+:::tip Possible Steps
+Some steps are marked with <Badge type="warning" text="possible" />, as they may not apply to you if you're not using the specific configurations or features mentioned.
 :::
 
 ## Step 1: Update `composer.json`

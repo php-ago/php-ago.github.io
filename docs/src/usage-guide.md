@@ -7,7 +7,7 @@ description: Learn how to use Ago library in your application
 # Usage Guide
 The main interaction with the library is through the `Serhii\Ago\TimeAgo` class that provides a simple and intuitive API to convert dates to human-readable strings.
 
-The main method that you will use is `trans(date, ...options)`, which stands for translate. It accepts a date in various formats and returns the final final output. Let's look at what formats you can pass to this method.
+The main method that you will use is `trans(date, ...options)`, which stands for translate. It accepts a date in various formats and returns the final output. Let's look at what formats you can pass to this method.
 
 ## Simple Usage
 For basic usage, simply provide a past or future date, and the library will calculate and output the time interval relative to that date.
@@ -94,7 +94,7 @@ echo $ago->trans('-10 seconds'); // "10 seconds ago"
 :::
 
 ### Unix Timestamp Date
-Excepts a Unix timestamp, that is a number of seconds since the Unix Epoch (January 1 1970 00:00:00 GMT).
+Accepts a Unix timestamp, that is a number of seconds since the Unix Epoch (January 1 1970 00:00:00 GMT).
 
 ::: code-group
 ```php [Static]
@@ -179,7 +179,7 @@ As the first argument, the `trans(date, ...options)` method accepts the followin
 | Type     | Description | Example |
 | -------- | ----------- | ------- |
 | `int`    | Unix timestamp that can be returned from the `time()` or `strtotime()` functions | `1733493575` |
-| `string` | Any date string supported by the PHP's `DateTime` constructor. Refer to [DateTime](https://www.php.net/manual/en/class.datetime.php) docs to learn about string formats | `2024-12-06 12:00:00` |
+| `string` | Any date string supported by the PHP's `strtotime()` function. Refer to [strtotime](https://www.php.net/manual/en/function.strtotime.php) docs to learn about string formats | `2024-12-06 12:00:00` |
 | `DateTime` | An instance of the `DateTime`, `DateTimeImmutable` or any other class that follows PHP's [DateTimeInterface](https://www.php.net/manual/en/class.datetimeinterface.php). It could an instance of external libraries like [Carbon](https://github.com/briannesbitt/Carbon), since it also follows the `DateTimeInterface` | `new DateTime('now')` |
 
 ## Rounding
