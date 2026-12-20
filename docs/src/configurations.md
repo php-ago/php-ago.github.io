@@ -16,7 +16,7 @@ The `TimeAgo::configure` method lets you update specific settings without alteri
 Use the `TimeAgo::reconfigure` method to **completely replace the current configuration**. This function resets all settings to their default values before applying the new configuration, ensuring a clean slate for your updates.
 
 :::tip Reset Configuration Option
-You also have a `Serhii\Ago\Option::RESET_CONF` option to reset the configuration before getting the processed date output. This is useful when you want to have a clean slate for the output. Read about it in the [Options](/options) section.
+You also have a `Serhii\Ago\Option::RESET_CONF` option to reset the configuration before getting the processed date output. This is useful when you want to have a clean slate for the output. Read about it in the [Options](/options) section. Note that `RESET_CONF` is not supported with the immutable `Ago` class and throws an exception.
 :::
 
 ## Available Configurations
