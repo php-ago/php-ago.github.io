@@ -8,13 +8,13 @@ hero:
   actions:
     - theme: brand
       text: Get Started →
-      link: /get-started
+      link: /4.x/get-started
     - theme: alt
       text: What is Ago?
-      link: /what-is-ago
+      link: /4.x/what-is-ago
     - theme: alt
       text: Upgrade to 4.x
-      link: /upgrade
+      link: /4.x/upgrade
 
 features:
   - title: No Dependencies

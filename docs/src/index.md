@@ -13,7 +13,7 @@ hero:
       text: What is Ago?
       link: /what-is-ago
     - theme: alt
-      text: Upgrade to 4.x
+      text: Upgrade to 5.x
       link: /upgrade
 
 features:
